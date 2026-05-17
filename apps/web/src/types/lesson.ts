@@ -1,45 +1,94 @@
-export type VisualType =
-  | "formula_focus"
-  | "part_breakdown"
-  | "exponent_calculation"
-  | "growth_comparison"
-  | "conclusion";
-
-export interface LessonVisualContent {
-  formula?: string;
-  parts?: Array<{
-    label: string;
-    value: string;
-    note: string;
-  }>;
-  comparison?: Array<{
-    label: string;
-    expression: string;
-    emphasis: string;
-  }>;
-  result?: string;
-  annotation?: string;
-}
-
-export interface LessonStep {
+interface BaseLessonStep {
   id: string;
   title: string;
   tutorExplanation: string;
-  visualType: VisualType;
-  visualContent: LessonVisualContent;
+  currentMove: string;
   keyTakeaway: string;
 }
+
+export interface FormulaFocusStep extends BaseLessonStep {
+  visualType: "formula_focus";
+  visualContent: {
+    focusLabel: string;
+    formula: string;
+    callout: string;
+  };
+}
+
+export interface PartBreakdownStep extends BaseLessonStep {
+  visualType: "part_breakdown";
+  visualContent: {
+    parts: Array<{
+      label: string;
+      value: string;
+      note: string;
+    }>;
+    callout: string;
+  };
+}
+
+export interface ExponentCalculationStep extends BaseLessonStep {
+  visualType: "exponent_calculation";
+  visualContent: {
+    lines: Array<{
+      label: string;
+      expression: string;
+    }>;
+    result: string;
+    callout: string;
+  };
+}
+
+export interface GrowthComparisonStep extends BaseLessonStep {
+  visualType: "growth_comparison";
+  visualContent: {
+    left: {
+      label: string;
+      expression: string;
+      note: string;
+    };
+    right: {
+      label: string;
+      expression: string;
+      note: string;
+      highlightedFactor: string;
+    };
+    callout: string;
+  };
+}
+
+export interface ConclusionStep extends BaseLessonStep {
+  visualType: "conclusion";
+  visualContent: {
+    finalBound: string;
+    caseLabel: string;
+    reason: string;
+    callout: string;
+  };
+}
+
+export type LessonStep =
+  | FormulaFocusStep
+  | PartBreakdownStep
+  | ExponentCalculationStep
+  | GrowthComparisonStep
+  | ConclusionStep;
 
 export interface ExamTrick {
   title: string;
   body: string;
 }
 
+export interface CheckQuestionChoice {
+  id: string;
+  text: string;
+  feedback: string;
+}
+
 export interface CheckQuestion {
   prompt: string;
-  choices: string[];
-  answer: string;
-  explanation: string;
+  choices: CheckQuestionChoice[];
+  correctChoiceId: string;
 }
 
 export interface Lesson {
@@ -48,7 +97,7 @@ export interface Lesson {
   problem: string;
   difficulty: "intro" | "medium" | "hard";
   estimatedTime: string;
-  steps: LessonStep[];
+  steps: [LessonStep, ...LessonStep[]];
   examTrick: ExamTrick;
   checkQuestion: CheckQuestion;
 }

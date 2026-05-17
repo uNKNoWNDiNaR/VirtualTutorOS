@@ -41,6 +41,7 @@ export function LessonShell({ lesson }: LessonShellProps) {
             <span>{progressLabel}</span>
             <strong>{currentStep.title}</strong>
           </div>
+          <p className="current-move">{currentStep.currentMove}</p>
           <Whiteboard step={currentStep} problem={lesson.problem} />
           <StepControls
             canGoBack={!isFirstStep}
