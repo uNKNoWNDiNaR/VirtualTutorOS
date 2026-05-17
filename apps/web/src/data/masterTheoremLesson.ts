@@ -2,7 +2,7 @@ import type { Lesson } from "../types/lesson";
 
 export const masterTheoremLesson: Lesson = {
   id: "master-theorem-log-factor",
-  topic: "Master Theorem",
+  topic: "Master Theorem log-factor case",
   problem: "T(n) = 2T(n/2) + n log n",
   difficulty: "hard",
   estimatedTime: "6 min",

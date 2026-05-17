@@ -12,7 +12,7 @@ export function StepControls({ canGoBack, canGoNext, onBack, onNext }: StepContr
         Back
       </button>
       <button type="button" onClick={onNext} disabled={!canGoNext}>
-        Next step
+        {canGoNext ? "Next step" : "Lesson complete"}
       </button>
     </nav>
   );

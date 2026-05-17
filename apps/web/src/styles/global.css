@@ -13,10 +13,15 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button {
@@ -27,6 +32,7 @@ button {
   width: min(1440px, 100%);
   margin: 0 auto;
   padding: 32px;
+  overflow-x: clip;
 }
 
 .lesson-header {
@@ -37,13 +43,20 @@ button {
   padding: 0 0 24px;
 }
 
+.lesson-header > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .eyebrow,
 .panel-label,
+.lesson-selector span,
 .whiteboard-topline span,
 .formula-board span,
 .calc-line span,
 .part-box span,
 .comparison-item span,
+.ranking-item span,
 .conclusion-board span,
 .takeaway span {
   margin: 0;
@@ -62,9 +75,10 @@ p {
 
 h1 {
   margin-bottom: 8px;
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  line-height: 0.96;
+  font-size: clamp(1.9rem, 3.8vw, 3.5rem);
+  line-height: 1.02;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -78,7 +92,8 @@ h2 {
   margin: 0;
   color: #34423b;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  overflow-wrap: anywhere;
 }
 
 .lesson-meta {
@@ -96,6 +111,36 @@ h2 {
   text-transform: capitalize;
 }
 
+.lesson-selector {
+  flex: 0 1 320px;
+  min-width: 220px;
+  max-width: 360px;
+  display: grid;
+  gap: 8px;
+}
+
+.lesson-selector select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #a8b6b0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18201d;
+  font: inherit;
+  font-weight: 800;
+  padding: 9px 12px;
+  text-overflow: ellipsis;
+}
+
+.lesson-selector small {
+  min-width: 0;
+  color: #405149;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 .lesson-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
@@ -105,6 +150,7 @@ h2 {
 
 .workspace-column,
 .teacher-column {
+  min-width: 0;
   display: grid;
   gap: 16px;
 }
@@ -115,6 +161,7 @@ h2 {
   gap: 16px;
   align-items: center;
   color: #34423b;
+  min-width: 0;
 }
 
 .step-status span {
@@ -131,6 +178,7 @@ h2 {
   padding: 12px 14px;
   font-weight: 800;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .whiteboard {
@@ -146,6 +194,7 @@ h2 {
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow: hidden;
+  min-width: 0;
 }
 
 .whiteboard-topline {
@@ -155,6 +204,7 @@ h2 {
   align-items: center;
   border-bottom: 1px solid #d9dfdc;
   padding-bottom: 16px;
+  min-width: 0;
 }
 
 code {
@@ -162,17 +212,22 @@ code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 1rem;
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .whiteboard-canvas {
   display: grid;
   place-items: center;
   padding: 40px 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .formula-board,
 .conclusion-board,
 .calculation-board {
+  min-width: 0;
+  max-width: 100%;
   display: grid;
   justify-items: center;
   gap: 18px;
@@ -183,9 +238,11 @@ code {
 .conclusion-board strong {
   color: #14231f;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.1rem, 5.6vw, 5.8rem);
+  font-size: clamp(1.75rem, 4.6vw, 4.6rem);
   font-weight: 700;
   line-height: 1.05;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .formula-board p,
@@ -201,10 +258,12 @@ code {
 
 .calculation-board {
   width: min(780px, 100%);
+  min-width: 0;
 }
 
 .calc-line {
   width: 100%;
+  min-width: 0;
   border: 2px solid #d9dfdc;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.78);
@@ -221,6 +280,7 @@ code {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.35rem, 3vw, 2.45rem);
   line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 .calc-line.final {
@@ -230,13 +290,31 @@ code {
 
 .parts-grid {
   width: min(860px, 100%);
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
+.growth-ranking-board {
+  width: min(900px, 100%);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  align-items: stretch;
+}
+
+.growth-ranking-wrap {
+  width: min(900px, 100%);
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+
 .part-box,
-.comparison-item {
+.comparison-item,
+.ranking-item {
   position: relative;
   min-height: 180px;
   border: 2px solid #8ea39a;
@@ -246,6 +324,7 @@ code {
   display: grid;
   align-content: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .comparison-item.emphasized {
@@ -253,22 +332,31 @@ code {
   background: #eef8f5;
 }
 
+.ranking-item.emphasized {
+  border-color: #1f7a68;
+  background: #eef8f5;
+}
+
 .part-box strong,
-.comparison-item strong {
+.comparison-item strong,
+.ranking-item strong {
   color: #1f4d45;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1;
+  overflow-wrap: anywhere;
 }
 
 .part-box p,
-.comparison-item p {
+.comparison-item p,
+.ranking-item p {
   margin: 0;
   color: #405149;
   line-height: 1.45;
 }
 
-.comparison-item mark {
+.comparison-item mark,
+.ranking-item mark {
   width: fit-content;
   border-radius: 8px;
   background: #fff0c7;
@@ -279,10 +367,49 @@ code {
 
 .comparison-board {
   width: min(760px, 100%);
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 44px;
   align-items: stretch;
+}
+
+.growth-table {
+  border: 1px solid #cbd3ce;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.growth-table > span {
+  color: #405149;
+  font-weight: 900;
+}
+
+.growth-table-grid {
+  min-width: 520px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #d9dfdc;
+  border-radius: 8px;
+  background: #d9dfdc;
+}
+
+.growth-table-grid > strong,
+.growth-table-row > span {
+  background: #ffffff;
+  padding: 9px 10px;
+  color: #26322d;
+  font-size: 0.9rem;
+}
+
+.growth-table-row {
+  display: contents;
 }
 
 .arrow {
@@ -292,6 +419,16 @@ code {
   transform: translateY(-50%);
   color: #d29f43;
   font-size: 2rem;
+  font-weight: 900;
+}
+
+.ranking-arrow {
+  position: absolute;
+  right: -29px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d29f43;
+  font-size: 1.8rem;
   font-weight: 900;
 }
 
@@ -313,6 +450,7 @@ code {
   border-radius: 8px;
   background: #fbfcfb;
   padding: 20px;
+  min-width: 0;
 }
 
 .panel p {
@@ -341,6 +479,11 @@ code {
 
 .check-card h2 {
   font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.check-locked {
+  background: #f8fbf9;
 }
 
 .choice-list {
@@ -358,6 +501,7 @@ code {
   text-align: left;
   padding: 10px 12px;
   cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 .selected-choice {
@@ -432,6 +576,11 @@ code {
 }
 
 @media (max-width: 1040px) {
+  .lesson-header {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+
   .lesson-layout {
     grid-template-columns: 1fr;
   }
@@ -443,7 +592,7 @@ code {
 
 @media (max-width: 780px) {
   .lesson-page {
-    padding: 20px;
+    padding: 16px;
   }
 
   .lesson-header,
@@ -453,12 +602,49 @@ code {
     flex-direction: column;
   }
 
+  .lesson-header {
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 9vw, 2.35rem);
+  }
+
+  .lesson-selector {
+    width: 100%;
+    max-width: none;
+  }
+
+  .lesson-layout,
+  .workspace-column,
+  .teacher-column {
+    gap: 12px;
+  }
+
   .whiteboard {
-    min-height: 520px;
-    padding: 18px;
+    min-height: 460px;
+    padding: 14px;
+  }
+
+  .whiteboard-canvas {
+    padding: 26px 0;
+  }
+
+  .formula-board strong,
+  .conclusion-board strong {
+    font-size: clamp(1.45rem, 11vw, 2.45rem);
+  }
+
+  .part-box,
+  .comparison-item,
+  .ranking-item {
+    min-height: auto;
+    padding: 16px;
   }
 
   .parts-grid,
+  .growth-ranking-board,
   .comparison-board,
   .teacher-column {
     grid-template-columns: 1fr;
@@ -467,9 +653,20 @@ code {
   .calc-line {
     grid-template-columns: 1fr;
     gap: 8px;
+    padding: 12px 14px;
   }
 
-  .arrow {
+  .panel {
+    padding: 16px;
+  }
+
+  .step-controls button {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .arrow,
+  .ranking-arrow {
     display: none;
   }
 }

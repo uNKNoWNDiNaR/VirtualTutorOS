@@ -1,24 +1,33 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Lesson } from "../types/lesson";
 import { CheckQuestionCard } from "./CheckQuestionCard";
 import { ExamTrickCard } from "./ExamTrickCard";
+import { LessonSelector } from "./LessonSelector";
 import { StepControls } from "./StepControls";
 import { TutorPanel } from "./TutorPanel";
 import { Whiteboard } from "./Whiteboard";
 
 interface LessonShellProps {
   lesson: Lesson;
+  lessons: readonly Lesson[];
+  selectedLessonId: string;
+  onSelectLesson: (lessonId: string) => void;
 }
 
-export function LessonShell({ lesson }: LessonShellProps) {
+export function LessonShell({ lesson, lessons, selectedLessonId, onSelectLesson }: LessonShellProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const currentStep = lesson.steps[currentStepIndex];
-  const isFirstStep = currentStepIndex === 0;
-  const isLastStep = currentStepIndex === lesson.steps.length - 1;
+  const clampedStepIndex = Math.min(currentStepIndex, lesson.steps.length - 1);
+  const currentStep = lesson.steps[clampedStepIndex];
+  const isFirstStep = clampedStepIndex === 0;
+  const isLastStep = clampedStepIndex === lesson.steps.length - 1;
+
+  useEffect(() => {
+    setCurrentStepIndex(0);
+  }, [lesson.id]);
 
   const progressLabel = useMemo(
-    () => `Step ${currentStepIndex + 1} of ${lesson.steps.length}`,
-    [currentStepIndex, lesson.steps.length]
+    () => `Step ${clampedStepIndex + 1} of ${lesson.steps.length}`,
+    [clampedStepIndex, lesson.steps.length]
   );
 
   return (
@@ -33,6 +42,11 @@ export function LessonShell({ lesson }: LessonShellProps) {
           <span>{lesson.difficulty}</span>
           <span>{lesson.estimatedTime}</span>
         </div>
+        <LessonSelector
+          lessons={lessons}
+          selectedLessonId={selectedLessonId}
+          onSelectLesson={onSelectLesson}
+        />
       </section>
 
       <section className="lesson-layout">
@@ -56,7 +70,15 @@ export function LessonShell({ lesson }: LessonShellProps) {
         <aside className="teacher-column" aria-label="Tutor guidance">
           <TutorPanel step={currentStep} />
           <ExamTrickCard trick={lesson.examTrick} />
-          <CheckQuestionCard question={lesson.checkQuestion} />
+          {isLastStep ? (
+            <CheckQuestionCard question={lesson.checkQuestion} key={`${lesson.id}-check`} />
+          ) : (
+            <section className="panel check-card check-locked">
+              <p className="panel-label">Understanding check</p>
+              <h2>Unlocks after the final explanation.</h2>
+              <p>Finish the whiteboard steps first, then test the key idea without seeing the destination early.</p>
+            </section>
+          )}
         </aside>
       </section>
     </main>

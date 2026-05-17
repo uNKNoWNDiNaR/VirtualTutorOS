@@ -57,6 +57,25 @@ export interface GrowthComparisonStep extends BaseLessonStep {
   };
 }
 
+export interface GrowthRankingStep extends BaseLessonStep {
+  visualType: "growth_ranking";
+  visualContent: {
+    items: Array<{
+      label: string;
+      expression: string;
+      note: string;
+      emphasis?: string;
+    }>;
+    comparisonRows?: Array<{
+      n: string;
+      first: string;
+      second: string;
+      third: string;
+    }>;
+    callout: string;
+  };
+}
+
 export interface ConclusionStep extends BaseLessonStep {
   visualType: "conclusion";
   visualContent: {
@@ -72,6 +91,7 @@ export type LessonStep =
   | PartBreakdownStep
   | ExponentCalculationStep
   | GrowthComparisonStep
+  | GrowthRankingStep
   | ConclusionStep;
 
 export interface ExamTrick {

@@ -74,6 +74,45 @@ function renderVisual(step: LessonStep) {
           </div>
         </div>
       );
+    case "growth_ranking":
+      return (
+        <div className="growth-ranking-wrap">
+          <div className="growth-ranking-board">
+            {step.visualContent.items.map((item, index) => (
+              <div className={item.emphasis ? "ranking-item emphasized" : "ranking-item"} key={item.label}>
+                <span>{item.label}</span>
+                <strong>{item.expression}</strong>
+                <p>{item.note}</p>
+                {item.emphasis ? <mark>{item.emphasis}</mark> : null}
+                {index < step.visualContent.items.length - 1 ? (
+                  <div className="ranking-arrow" aria-hidden="true">
+                    →
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
+          {step.visualContent.comparisonRows ? (
+            <div className="growth-table" aria-label="Qualitative growth comparison">
+              <span>Eventually dominates</span>
+              <div className="growth-table-grid">
+                <strong>n</strong>
+                <strong>n log n</strong>
+                <strong>n²</strong>
+                <strong>2ⁿ</strong>
+                {step.visualContent.comparisonRows.map((row) => (
+                  <div className="growth-table-row" key={row.n}>
+                    <span>{row.n}</span>
+                    <span>{row.first}</span>
+                    <span>{row.second}</span>
+                    <span>{row.third}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      );
     case "conclusion":
       return (
         <div className="conclusion-board">
