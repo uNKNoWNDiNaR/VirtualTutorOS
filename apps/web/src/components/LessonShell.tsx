@@ -1,29 +1,91 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Lesson } from "../types/lesson";
-import { CheckQuestionCard } from "./CheckQuestionCard";
-import { ExamTrickCard } from "./ExamTrickCard";
+import type { WorkspaceMode } from "../types/workspace";
+import { BeatControls } from "./BeatControls";
+import { DesignSystemKit } from "./DesignSystemKit";
+import { PrototypeOverview } from "./PrototypeOverview";
 import { LessonSelector } from "./LessonSelector";
+import { MathExpression } from "./MathExpression";
 import { StepControls } from "./StepControls";
-import { TutorPanel } from "./TutorPanel";
+import { TeacherConsole } from "./TeacherConsole";
 import { Whiteboard } from "./Whiteboard";
+import { WorkspaceModeTabs } from "./WorkspaceModeTabs";
+
+const BEAT_AUTO_ADVANCE_DELAY_MS = 3600;
 
 interface LessonShellProps {
   lesson: Lesson;
   lessons: readonly Lesson[];
   selectedLessonId: string;
   onSelectLesson: (lessonId: string) => void;
+  workspaceMode: WorkspaceMode;
+  onWorkspaceModeChange: (mode: WorkspaceMode) => void;
 }
 
-export function LessonShell({ lesson, lessons, selectedLessonId, onSelectLesson }: LessonShellProps) {
+export function LessonShell({
+  lesson,
+  lessons,
+  selectedLessonId,
+  onSelectLesson,
+  workspaceMode,
+  onWorkspaceModeChange
+}: LessonShellProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [currentBeatIndex, setCurrentBeatIndex] = useState(0);
+  const [isBeatFlowPaused, setIsBeatFlowPaused] = useState(false);
   const clampedStepIndex = Math.min(currentStepIndex, lesson.steps.length - 1);
   const currentStep = lesson.steps[clampedStepIndex];
+  const activeBeats = currentStep.beats ?? [];
+  const clampedBeatIndex = activeBeats.length > 0 ? Math.min(currentBeatIndex, activeBeats.length - 1) : 0;
+  const activeBeat = activeBeats[clampedBeatIndex];
   const isFirstStep = clampedStepIndex === 0;
   const isLastStep = clampedStepIndex === lesson.steps.length - 1;
+  const isFinalBeat = activeBeats.length === 0 || clampedBeatIndex === activeBeats.length - 1;
 
   useEffect(() => {
     setCurrentStepIndex(0);
+    setCurrentBeatIndex(0);
+    setIsBeatFlowPaused(false);
   }, [lesson.id]);
+
+  useEffect(() => {
+    setCurrentBeatIndex(0);
+    setIsBeatFlowPaused(false);
+  }, [lesson.id, clampedStepIndex]);
+
+  useEffect(() => {
+    if (
+      workspaceMode !== "lesson" ||
+      isBeatFlowPaused ||
+      activeBeats.length === 0 ||
+      clampedBeatIndex >= activeBeats.length - 1
+    ) {
+      return;
+    }
+
+    const timerId = window.setTimeout(() => {
+      setCurrentBeatIndex((index) => Math.min(activeBeats.length - 1, index + 1));
+    }, BEAT_AUTO_ADVANCE_DELAY_MS);
+
+    return () => window.clearTimeout(timerId);
+  }, [activeBeats.length, clampedBeatIndex, isBeatFlowPaused, workspaceMode]);
+
+  const pauseBeatFlow = () => setIsBeatFlowPaused(true);
+
+  const goToPreviousBeat = () => {
+    pauseBeatFlow();
+    setCurrentBeatIndex((index) => Math.max(0, index - 1));
+  };
+
+  const goToNextBeat = () => {
+    pauseBeatFlow();
+    setCurrentBeatIndex((index) => Math.min(activeBeats.length - 1, index + 1));
+  };
+
+  const replayCurrentStep = () => {
+    pauseBeatFlow();
+    setCurrentBeatIndex(0);
+  };
 
   const progressLabel = useMemo(
     () => `Step ${clampedStepIndex + 1} of ${lesson.steps.length}`,
@@ -31,56 +93,81 @@ export function LessonShell({ lesson, lessons, selectedLessonId, onSelectLesson 
   );
 
   return (
-    <main className="lesson-page">
-      <section className="lesson-header" aria-labelledby="lesson-title">
-        <div>
-          <p className="eyebrow">VisualTutorOS</p>
-          <h1 id="lesson-title">{lesson.topic}</h1>
-          <p className="problem-line">{lesson.problem}</p>
+    <main className="learning-app">
+      <header className="workspace-header" aria-label="Lesson workspace">
+        <div className="brand-lockup" aria-label="VisualTutorOS workspace">
+          <span className="brand-mark">VT</span>
         </div>
-        <div className="lesson-meta" aria-label="Lesson details">
-          <span>{lesson.difficulty}</span>
-          <span>{lesson.estimatedTime}</span>
-        </div>
-        <LessonSelector
-          lessons={lessons}
-          selectedLessonId={selectedLessonId}
-          onSelectLesson={onSelectLesson}
-        />
-      </section>
 
-      <section className="lesson-layout">
-        <div className="workspace-column">
-          <div className="step-status">
-            <span>{progressLabel}</span>
-            <strong>{currentStep.title}</strong>
-          </div>
-          <p className="current-move">{currentStep.currentMove}</p>
-          <Whiteboard step={currentStep} problem={lesson.problem} />
-          <StepControls
-            canGoBack={!isFirstStep}
-            canGoNext={!isLastStep}
-            onBack={() => setCurrentStepIndex((index) => Math.max(0, index - 1))}
-            onNext={() =>
-              setCurrentStepIndex((index) => Math.min(lesson.steps.length - 1, index + 1))
-            }
+        <div className="lesson-context">
+          <LessonSelector
+            lessons={lessons}
+            selectedLessonId={selectedLessonId}
+            onSelectLesson={onSelectLesson}
           />
         </div>
 
-        <aside className="teacher-column" aria-label="Tutor guidance">
-          <TutorPanel step={currentStep} />
-          <ExamTrickCard trick={lesson.examTrick} />
-          {isLastStep ? (
-            <CheckQuestionCard question={lesson.checkQuestion} key={`${lesson.id}-check`} />
-          ) : (
-            <section className="panel check-card check-locked">
-              <p className="panel-label">Understanding check</p>
-              <h2>Unlocks after the final explanation.</h2>
-              <p>Finish the whiteboard steps first, then test the key idea without seeing the destination early.</p>
-            </section>
-          )}
-        </aside>
-      </section>
+        <div className="header-controls">
+          <WorkspaceModeTabs mode={workspaceMode} onChange={onWorkspaceModeChange} />
+          <p className="problem-line">
+            <MathExpression value={lesson.problem} />
+          </p>
+        </div>
+      </header>
+
+      {workspaceMode === "prototype" ? (
+        <PrototypeOverview
+          lesson={lesson}
+          onStartLesson={() => onWorkspaceModeChange("lesson")}
+          onOpenKit={() => onWorkspaceModeChange("ui-kit")}
+        />
+      ) : null}
+
+      {workspaceMode === "ui-kit" ? <DesignSystemKit /> : null}
+
+      {workspaceMode === "lesson" ? (
+        <section className="lesson-workspace">
+          <div className="board-column">
+            <Whiteboard step={currentStep} problem={lesson.problem} activeBeat={activeBeat} />
+            {activeBeats.length > 0 ? (
+              <BeatControls
+                currentBeatIndex={clampedBeatIndex}
+                beats={activeBeats}
+                flowStatus={isFinalBeat ? "complete" : isBeatFlowPaused ? "paused" : "auto"}
+                onPrevious={goToPreviousBeat}
+                onNext={goToNextBeat}
+                onReplay={replayCurrentStep}
+              />
+            ) : null}
+            <StepControls
+              canGoBack={!isFirstStep}
+              canGoNext={!isLastStep}
+              onBack={() => {
+                setIsBeatFlowPaused(false);
+                setCurrentStepIndex((index) => Math.max(0, index - 1));
+              }}
+              onNext={() => {
+                setIsBeatFlowPaused(false);
+                setCurrentStepIndex((index) => Math.min(lesson.steps.length - 1, index + 1));
+              }}
+            />
+            {isLastStep ? (
+              <p className="completion-note">Lesson complete. Use the check to test the key idea.</p>
+            ) : null}
+          </div>
+
+          <TeacherConsole
+            step={currentStep}
+            activeBeat={activeBeat}
+            progressLabel={progressLabel}
+            examTrick={lesson.examTrick}
+            followUps={lesson.followUps}
+            checkQuestion={lesson.checkQuestion}
+            isFinalStep={isLastStep && isFinalBeat}
+            checkKey={`${lesson.id}-check`}
+          />
+        </section>
+      ) : null}
     </main>
   );
 }

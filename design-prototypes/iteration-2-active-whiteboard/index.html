@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VisualTutorOS Design Iteration 2 - Active Whiteboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="prototype-page" aria-label="VisualTutorOS design iteration 2 prototype">
+      <section class="prototype-intro" aria-labelledby="prototype-title">
+        <p class="kicker">Design Iteration 2</p>
+        <h1 id="prototype-title">Active whiteboard learning workspace</h1>
+        <p>
+          Static HTML/CSS prototype for a calmer VisualTutorOS workspace where the board carries the
+          reasoning and the teacher console stays connected to the current move.
+        </p>
+      </section>
+
+      <section class="screen-frame desktop-screen" aria-labelledby="desktop-parts-title">
+        <div class="workspace-shell">
+          <header class="app-header">
+            <div class="brand-lockup" aria-label="VisualTutorOS">
+              <span class="brand-mark">VT</span>
+              <span>VisualTutorOS</span>
+            </div>
+            <div class="lesson-title">
+              <span class="micro-label">Selected lesson</span>
+              <h2 id="desktop-parts-title">Master Theorem: identify the parts</h2>
+              <code>T(n) = 2T(n/2) + n log n</code>
+            </div>
+            <div class="header-tools" aria-label="Lesson controls">
+              <span>Hard</span>
+              <span>6 min</span>
+            </div>
+          </header>
+
+          <div class="step-progress" aria-label="Step progress">
+            <span>Step 2 of 5</span>
+            <strong>Label a, b, and f(n) before choosing a case</strong>
+            <div class="progress-track"><span style="width: 40%"></span></div>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="board-region" aria-label="Active whiteboard">
+              <p class="current-move">Current move: map the recurrence onto the theorem template.</p>
+              <div class="whiteboard part-board">
+                <div class="board-topline">
+                  <span>Whiteboard</span>
+                  <code>T(n) = aT(n/b) + f(n)</code>
+                </div>
+
+                <div class="equation-map" aria-label="Master Theorem part mapping">
+                  <div class="given-equation">
+                    <span class="term term-a">2</span><span>T(</span><span>n/</span
+                    ><span class="term term-b">2</span><span>) + </span
+                    ><span class="term term-f">n log n</span>
+                  </div>
+                  <div class="template-equation">
+                    <span>T(n) = </span><span class="slot slot-a">a</span><span>T(n/</span
+                    ><span class="slot slot-b">b</span><span>) + </span
+                    ><span class="slot slot-f">f(n)</span>
+                  </div>
+                  <div class="mapping-arrows" aria-hidden="true">
+                    <span class="map-line line-a"></span>
+                    <span class="map-line line-b"></span>
+                    <span class="map-line line-f"></span>
+                  </div>
+                </div>
+
+                <div class="part-notes" aria-label="Identified parts">
+                  <div>
+                    <span>a = 2</span>
+                    <p>Two recursive subproblems.</p>
+                  </div>
+                  <div>
+                    <span>b = 2</span>
+                    <p>The input halves inside T(n/2).</p>
+                  </div>
+                  <div>
+                    <span>f(n) = n log n</span>
+                    <p>The non-recursive work outside the calls.</p>
+                  </div>
+                </div>
+
+                <div class="teacher-scribbles" aria-label="Teacher marks">
+                  <p class="chalk-note note-left">Start with structure.</p>
+                  <p class="chalk-note note-right">No case yet.</p>
+                </div>
+              </div>
+              <nav class="compact-nav" aria-label="Prototype step navigation">
+                <button type="button">Back</button>
+                <button type="button" class="primary">Next step</button>
+              </nav>
+            </section>
+
+            <aside class="teacher-console" aria-label="Teacher console">
+              <div class="console-heading">
+                <span class="micro-label">Teacher console</span>
+                <h3>Identify the recurrence parts</h3>
+              </div>
+              <section>
+                <span>Current move</span>
+                <p>Label the recurrence before comparing growth.</p>
+              </section>
+              <section class="primary-note">
+                <span>Active explanation</span>
+                <p>
+                  The 2 before T is the number of subproblems. The n/2 shows the input shrink.
+                  Everything added after the recursive call is f(n).
+                </p>
+              </section>
+              <section>
+                <span>Key idea</span>
+                <p>a = 2, b = 2, and f(n) = n log n.</p>
+              </section>
+              <section>
+                <span>Common mistake</span>
+                <p>Do not treat n/2 as f(n). It lives inside the recursive call.</p>
+              </section>
+              <section class="memory-hook">
+                <span>Exam memory hook</span>
+                <p>Pattern first, case second.</p>
+              </section>
+              <section class="check-card locked">
+                <span>Understanding check</span>
+                <p>Locked until the final explanation.</p>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen-frame desktop-screen" aria-labelledby="desktop-final-title">
+        <div class="workspace-shell">
+          <header class="app-header">
+            <div class="brand-lockup" aria-label="VisualTutorOS">
+              <span class="brand-mark">VT</span>
+              <span>VisualTutorOS</span>
+            </div>
+            <div class="lesson-title">
+              <span class="micro-label">Selected lesson</span>
+              <h2 id="desktop-final-title">Master Theorem: final decision</h2>
+              <code>T(n) = 2T(n/2) + n log n</code>
+            </div>
+            <div class="header-tools" aria-label="Lesson controls">
+              <span>Case 2</span>
+              <span>k = 1</span>
+            </div>
+          </header>
+
+          <div class="step-progress" aria-label="Step progress">
+            <span>Step 5 of 5</span>
+            <strong>Apply the log-factor case</strong>
+            <div class="progress-track"><span style="width: 100%"></span></div>
+          </div>
+
+          <div class="workspace-grid final-grid">
+            <section class="board-region" aria-label="Final whiteboard">
+              <p class="current-move">Current move: turn the comparison into the final asymptotic answer.</p>
+              <div class="whiteboard final-board">
+                <div class="board-topline">
+                  <span>Whiteboard</span>
+                  <code>Compare f(n) with n<sup>log<sub>b</sub>a</sup></code>
+                </div>
+
+                <div class="decision-chain" aria-label="Master Theorem final decision">
+                  <div>
+                    <span>Critical term</span>
+                    <strong>n</strong>
+                    <small>n<sup>log<sub>2</sub>2</sup> = n</small>
+                  </div>
+                  <div>
+                    <span>f(n)</span>
+                    <strong>n log n</strong>
+                    <small>outside work</small>
+                  </div>
+                  <div>
+                    <span>Comparison</span>
+                    <strong>n log n = n · log n</strong>
+                    <small>one extra log factor</small>
+                  </div>
+                  <div class="decision">
+                    <span>Decision</span>
+                    <strong>Case 2</strong>
+                    <small>k = 1</small>
+                  </div>
+                </div>
+
+                <div class="final-answer" aria-label="Final asymptotic answer">
+                  <span>Final answer</span>
+                  <strong>Θ(n log² n)</strong>
+                  <p>Case 2 adds one more log: log<sup>k+1</sup> n = log² n.</p>
+                </div>
+              </div>
+              <nav class="compact-nav" aria-label="Prototype step navigation">
+                <button type="button">Previous</button>
+                <button type="button" class="primary">Restart lesson</button>
+              </nav>
+            </section>
+
+            <aside class="teacher-console final-console" aria-label="Teacher console">
+              <div class="console-heading">
+                <span class="micro-label">Teacher console</span>
+                <h3>Lock in the answer</h3>
+              </div>
+              <section>
+                <span>Current move</span>
+                <p>Use Case 2 because f(n) is n times one log factor.</p>
+              </section>
+              <section class="primary-note">
+                <span>Active explanation</span>
+                <p>
+                  The critical term is n. Since f(n) = n log n, it matches n log<sup>1</sup> n,
+                  so Case 2 returns n log<sup>2</sup> n.
+                </p>
+              </section>
+              <section>
+                <span>Key idea</span>
+                <p>One log in f(n) becomes two logs in the answer.</p>
+              </section>
+              <section>
+                <span>Common mistake</span>
+                <p>Stopping at Θ(n log n) drops the extra Case 2 log.</p>
+              </section>
+              <section class="memory-hook">
+                <span>Exam memory hook</span>
+                <p>Same n plus one log: add one more log.</p>
+              </section>
+              <section class="check-card">
+                <span>Understanding check</span>
+                <p>What is the final asymptotic bound?</p>
+                <div class="choices" aria-label="Answer choices">
+                  <button type="button">Θ(n)</button>
+                  <button type="button">Θ(n log n)</button>
+                  <button type="button" class="correct">Θ(n log² n)</button>
+                  <button type="button">Θ(n²)</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen-frame desktop-screen" aria-labelledby="desktop-growth-title">
+        <div class="workspace-shell">
+          <header class="app-header">
+            <div class="brand-lockup" aria-label="VisualTutorOS">
+              <span class="brand-mark">VT</span>
+              <span>VisualTutorOS</span>
+            </div>
+            <div class="lesson-title">
+              <span class="micro-label">Selected lesson</span>
+              <h2 id="desktop-growth-title">Big-O growth comparison</h2>
+              <code>n log n vs n² vs 2ⁿ</code>
+            </div>
+            <div class="header-tools" aria-label="Lesson controls">
+              <span>Intro</span>
+              <span>6 min</span>
+            </div>
+          </header>
+
+          <div class="step-progress" aria-label="Step progress">
+            <span>Step 3 of 4</span>
+            <strong>See why exponential growth eventually dominates</strong>
+            <div class="progress-track"><span style="width: 75%"></span></div>
+          </div>
+
+          <div class="workspace-grid growth-grid">
+            <section class="board-region" aria-label="Big-O whiteboard">
+              <p class="current-move">Current move: compare eventual growth, not one small input.</p>
+              <div class="whiteboard growth-board">
+                <div class="board-topline">
+                  <span>Whiteboard</span>
+                  <code>Slow → fast</code>
+                </div>
+
+                <div class="growth-teaching" aria-label="Growth comparison visual">
+                  <div class="curve-panel" aria-label="Curve-like growth metaphor">
+                    <span class="axis x-axis"></span>
+                    <span class="axis y-axis"></span>
+                    <span class="curve curve-log"></span>
+                    <span class="curve curve-poly"></span>
+                    <span class="curve curve-exp"></span>
+                    <div class="curve-labels">
+                      <span>n log n</span>
+                      <span>n²</span>
+                      <span>2ⁿ</span>
+                    </div>
+                  </div>
+
+                  <div class="dominance-ladder">
+                    <div><span>1</span><strong>n log n</strong><small>near-linear</small></div>
+                    <div><span>2</span><strong>n²</strong><small>full extra n factor</small></div>
+                    <div><span>3</span><strong>2ⁿ</strong><small>keeps doubling</small></div>
+                  </div>
+
+                  <div class="slow-fast-rail" aria-label="Slow-to-fast rail">
+                    <span>slow</span>
+                    <strong>n log n</strong>
+                    <strong>n²</strong>
+                    <strong>2ⁿ</strong>
+                    <span>fast</span>
+                  </div>
+
+                  <div class="values-table" aria-label="Sample values table">
+                    <span>n</span><span>n log n</span><span>n²</span><span>2ⁿ</span>
+                    <strong>4</strong><p>8</p><p>16</p><p>16</p>
+                    <strong>10</strong><p>~33</p><p>100</p><p>1,024</p>
+                    <strong>20</strong><p>~86</p><p>400</p><p>1,048,576</p>
+                  </div>
+
+                  <p class="dominates-callout">2ⁿ eventually dominates every fixed polynomial.</p>
+                </div>
+              </div>
+              <nav class="compact-nav" aria-label="Prototype step navigation">
+                <button type="button">Back</button>
+                <button type="button" class="primary">Rank growth</button>
+              </nav>
+            </section>
+
+            <aside class="teacher-console" aria-label="Teacher console">
+              <div class="console-heading">
+                <span class="micro-label">Teacher console</span>
+                <h3>Eventually dominates</h3>
+              </div>
+              <section>
+                <span>Current move</span>
+                <p>Separate log growth, polynomial growth, and exponential growth.</p>
+              </section>
+              <section class="primary-note">
+                <span>Active explanation</span>
+                <p>
+                  n² beats n log n because a full n factor grows faster than log n.
+                  Then 2ⁿ wins because it keeps doubling.
+                </p>
+              </section>
+              <section>
+                <span>Key idea</span>
+                <p>Slow to fast: n log n, n², 2ⁿ.</p>
+              </section>
+              <section>
+                <span>Common mistake</span>
+                <p>Do not judge only by tiny n. Big-O asks what wins eventually.</p>
+              </section>
+              <section class="memory-hook">
+                <span>Exam memory hook</span>
+                <p>Logs lose to powers; powers lose to exponentials.</p>
+              </section>
+              <section class="check-card locked">
+                <span>Understanding check</span>
+                <p>Locked until the ranking is complete.</p>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen-frame mobile-screen" aria-labelledby="mobile-parts-title">
+        <div class="phone-shell">
+          <header class="mobile-header">
+            <div class="brand-lockup" aria-label="VisualTutorOS">
+              <span class="brand-mark">VT</span>
+              <span>VisualTutorOS</span>
+            </div>
+            <span>Step 2/5</span>
+          </header>
+
+          <div class="mobile-lesson">
+            <span class="micro-label">Selected lesson</span>
+            <h2 id="mobile-parts-title">Master Theorem parts</h2>
+            <code>T(n) = 2T(n/2) + n log n</code>
+          </div>
+
+          <p class="current-move">Current move: label the recurrence parts.</p>
+
+          <section class="whiteboard mobile-board" aria-label="Mobile active whiteboard">
+            <div class="mobile-equation">
+              <strong>T(n) = <mark>2</mark>T(n/<mark>2</mark>) + <mark>n log n</mark></strong>
+              <small>T(n) = aT(n/b) + f(n)</small>
+            </div>
+            <div class="mobile-map">
+              <p><span>2</span> → a = 2</p>
+              <p><span>n/2</span> → b = 2</p>
+              <p><span>n log n</span> → f(n)</p>
+            </div>
+            <p class="chalk-note">Pattern first, case second.</p>
+          </section>
+
+          <aside class="teacher-console mobile-console" aria-label="Mobile teacher console">
+            <section class="primary-note">
+              <span>Active explanation</span>
+              <p>The coefficient is a, the shrink factor is b, and the added work is f(n).</p>
+            </section>
+            <section>
+              <span>Key idea</span>
+              <p>a = 2, b = 2, f(n) = n log n.</p>
+            </section>
+            <section>
+              <span>Common mistake</span>
+              <p>n/2 is not f(n); it describes the recursive subproblem size.</p>
+            </section>
+            <section class="memory-hook">
+              <span>Exam memory hook</span>
+              <p>Label before choosing a case.</p>
+            </section>
+            <section class="check-card locked">
+              <span>Understanding check</span>
+              <p>Locked until the final step.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen-frame mobile-screen" aria-labelledby="mobile-final-title">
+        <div class="phone-shell">
+          <header class="mobile-header">
+            <div class="brand-lockup" aria-label="VisualTutorOS">
+              <span class="brand-mark">VT</span>
+              <span>VisualTutorOS</span>
+            </div>
+            <span>Step 5/5</span>
+          </header>
+
+          <div class="mobile-lesson">
+            <span class="micro-label">Selected lesson</span>
+            <h2 id="mobile-final-title">Final answer</h2>
+            <code>T(n) = 2T(n/2) + n log n</code>
+          </div>
+
+          <p class="current-move">Current move: apply Case 2 with k = 1.</p>
+
+          <section class="whiteboard mobile-board mobile-final-board" aria-label="Mobile final whiteboard">
+            <div class="mobile-final-chain">
+              <p><span>Critical term</span><strong>n</strong></p>
+              <p><span>f(n)</span><strong>n log n</strong></p>
+              <p><span>Compare</span><strong>n · log n</strong></p>
+              <p><span>Decision</span><strong>Case 2, k = 1</strong></p>
+            </div>
+            <div class="mobile-answer">
+              <span>Final answer</span>
+              <strong>Θ(n log² n)</strong>
+            </div>
+          </section>
+
+          <aside class="teacher-console mobile-console final-console" aria-label="Mobile teacher console">
+            <section class="primary-note">
+              <span>Active explanation</span>
+              <p>Case 2 adds one more log to the log already present in f(n).</p>
+            </section>
+            <section>
+              <span>Common mistake</span>
+              <p>Θ(n log n) stops one log too early.</p>
+            </section>
+            <section class="memory-hook">
+              <span>Exam memory hook</span>
+              <p>One log in f(n), two logs in the answer.</p>
+            </section>
+            <section class="check-card">
+              <span>Understanding check</span>
+              <p>What is the final asymptotic bound?</p>
+              <div class="choices">
+                <button type="button">Θ(n)</button>
+                <button type="button">Θ(n log n)</button>
+                <button type="button" class="correct">Θ(n log² n)</button>
+                <button type="button">Θ(n²)</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

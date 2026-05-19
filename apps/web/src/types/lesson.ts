@@ -4,6 +4,19 @@ interface BaseLessonStep {
   tutorExplanation: string;
   currentMove: string;
   keyTakeaway: string;
+  beats?: [LessonBeat, ...LessonBeat[]];
+}
+
+export interface LessonBeat {
+  id: string;
+  currentMove: string;
+  teacherVoice: string;
+  keyIdea: string;
+  predictionPrompt?: string;
+  recap?: string;
+  visibleTargets: string[];
+  activeTarget: string;
+  teacherMark?: string;
 }
 
 export interface FormulaFocusStep extends BaseLessonStep {
@@ -99,6 +112,13 @@ export interface ExamTrick {
   body: string;
 }
 
+export interface LessonFollowUp {
+  id: string;
+  question: string;
+  answer: string;
+  boardHint?: string;
+}
+
 export interface CheckQuestionChoice {
   id: string;
   text: string;
@@ -109,6 +129,12 @@ export interface CheckQuestion {
   prompt: string;
   choices: CheckQuestionChoice[];
   correctChoiceId: string;
+  transferCheck?: {
+    prompt: string;
+    answer: string;
+    feedback: string;
+    revealLabel?: string;
+  };
 }
 
 export interface Lesson {
@@ -119,5 +145,6 @@ export interface Lesson {
   estimatedTime: string;
   steps: [LessonStep, ...LessonStep[]];
   examTrick: ExamTrick;
+  followUps?: [LessonFollowUp, ...LessonFollowUp[]];
   checkQuestion: CheckQuestion;
 }

@@ -11,21 +11,21 @@ export const masterTheoremBalancedLesson: Lesson = {
       id: "balanced-recurrence",
       title: "Start with the balanced recurrence",
       tutorExplanation:
-        "This recurrence has the same split as merge sort. The important move is to compare the outside work with the recursion tree baseline.",
-      currentMove: "We are matching the recurrence before choosing a case.",
+        "Start by matching the recurrence to the Master Theorem shape. This one has the same split pattern as merge sort.",
+      currentMove: "We are identifying the recurrence pattern.",
       visualType: "formula_focus",
       visualContent: {
-        focusLabel: "Given recurrence",
+        focusLabel: "Pattern",
         formula: "T(n) = 2T(n/2) + n",
         callout: "Match it to T(n) = aT(n/b) + f(n)."
       },
-      keyTakeaway: "Identify the pieces first; the case comes after the comparison."
+      keyTakeaway: "Pattern first, case second."
     },
     {
       id: "balanced-parts",
       title: "Identify a, b, and f(n)",
       tutorExplanation:
-        "There are two recursive calls, each on half of the input. The linear work outside those calls is f(n).",
+        "The recurrence makes two half-size subproblems. The work outside those recursive calls is just n.",
       currentMove: "We are labeling the recurrence parts.",
       visualType: "part_breakdown",
       visualContent: {
@@ -36,20 +36,20 @@ export const masterTheoremBalancedLesson: Lesson = {
         ],
         callout: "Now compare f(n) with n^log_b(a)."
       },
-      keyTakeaway: "Here, a = 2, b = 2, and f(n) = n."
+      keyTakeaway: "a = 2, b = 2, and f(n) = n."
     },
     {
       id: "balanced-critical-term",
       title: "Compute the critical term",
       tutorExplanation:
-        "The critical term is the amount of work suggested by the branching pattern alone.",
-      currentMove: "We are computing n raised to log base b of a.",
+        "The critical term comes from the split pattern alone. It gives us the term to compare f(n) against.",
+      currentMove: "We are computing the critical comparison term.",
       visualType: "exponent_calculation",
       visualContent: {
         lines: [
-          { label: "Master term", expression: "n^log_b(a)" },
+          { label: "Critical term", expression: "n^log_b(a)" },
           { label: "Substitute a and b", expression: "n^log_2(2)" },
-          { label: "Simplify", expression: "n" }
+          { label: "Result", expression: "n" }
         ],
         result: "critical term: n",
         callout: "The recursion baseline is exactly linear."
@@ -60,35 +60,35 @@ export const masterTheoremBalancedLesson: Lesson = {
       id: "balanced-match",
       title: "Notice the exact match",
       tutorExplanation:
-        "The outside work f(n) is exactly the same size as the critical term. That is the balanced Master Theorem case.",
-      currentMove: "We are checking whether f(n) matches the critical term.",
+        "The outside work is exactly the same size as the critical term. This exact match is the balanced Case 2 pattern.",
+      currentMove: "We are comparing outside work against the critical term.",
       visualType: "growth_comparison",
       visualContent: {
         left: {
-          label: "critical term",
+          label: "Critical term",
           expression: "n",
           note: "from n^log_b(a)"
         },
         right: {
-          label: "outside work",
+          label: "Outside work",
           expression: "n",
           note: "exact same growth",
           highlightedFactor: "match"
         },
         callout: "When f(n) matches the critical term, the answer gains one log factor."
       },
-      keyTakeaway: "This is Case 2 with no extra log already attached."
+      keyTakeaway: "Exact match means Case 2."
     },
     {
       id: "balanced-conclusion",
       title: "Apply the balanced case",
       tutorExplanation:
-        "Each level contributes linear work, and there are logarithmically many levels. That gives n times log n.",
-      currentMove: "We are turning the exact match into the final bound.",
+        "Exact match does not stop at Θ(n). Case 2 adds one log factor, so the bound becomes n log n.",
+      currentMove: "We are deciding which Master Theorem case applies.",
       visualType: "conclusion",
       visualContent: {
         finalBound: "T(n) = Θ(n log n)",
-        caseLabel: "Case 2, exact match",
+        caseLabel: "Case",
         reason: "f(n) = n matches n^log_b(a), so multiply by log n.",
         callout: "Exact match means Θ(n log n), not just Θ(n)."
       },
@@ -98,7 +98,7 @@ export const masterTheoremBalancedLesson: Lesson = {
   examTrick: {
     title: "Exam trick",
     body:
-      "If f(n) exactly matches the critical term, do not stop at that term. Case 2 adds one log factor."
+      "Exact match is still Case 2. If f(n) equals the critical term n, do not answer Θ(n). Add one log factor. In the log-factor lesson, f(n) already had a log; here it does not."
   },
   checkQuestion: {
     prompt: "For T(n) = 2T(n/2) + n, what is the final asymptotic bound?",
@@ -107,7 +107,7 @@ export const masterTheoremBalancedLesson: Lesson = {
         id: "linear",
         text: "Θ(n)",
         feedback:
-          "Not quite. Θ(n) is the critical term, but the exact match case adds a logarithmic factor."
+          "Not quite. Θ(n) is the critical term, but exact match Case 2 adds one log factor."
       },
       {
         id: "n-log-n",
@@ -119,15 +119,21 @@ export const masterTheoremBalancedLesson: Lesson = {
         id: "n-log-squared",
         text: "Θ(n log² n)",
         feedback:
-          "Not quite. That would require f(n) to already include one log factor, such as n log n."
+          "Not quite. log squared appears when f(n) already has a log factor, like n log n."
       },
       {
         id: "quadratic",
         text: "Θ(n²)",
         feedback:
-          "Not quite. Linear outside work is not polynomially larger than the critical term."
+          "Not quite. f(n) only matches n; it is not polynomially larger than the critical term."
       }
     ],
-    correctChoiceId: "n-log-n"
+    correctChoiceId: "n-log-n",
+    transferCheck: {
+      prompt: "Nearby case: if the outside work changed to n log n, what would the bound become?",
+      answer: "Θ(n log² n)",
+      feedback: "That adds one explicit log to the exact-match case, so Case 2 adds one more and the answer becomes log squared.",
+      revealLabel: "Show the nearby answer"
+    }
   }
 };
