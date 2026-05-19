@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Mono:wght@400;500&family=Kalam:wght@400;700&family=Outfit:wght@400;500;600;700;800&family=Reenie+Beanie&display=swap");
 
 :root {
   color-scheme: light;
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    Outfit, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #f5f2ea;
   color: #17212b;
   font-synthesis: none;
@@ -893,7 +893,7 @@ h3 {
 
 code {
   color: #2f7d67;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: 1rem;
   font-weight: 850;
   white-space: normal;
@@ -901,7 +901,7 @@ code {
 }
 
 .math-expression {
-  font-family: "STIX Two Math", "Cambria Math", "STIXGeneral", "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-variant-numeric: lining-nums;
   font-style: italic;
   font-weight: 620;
@@ -1037,7 +1037,7 @@ code {
 .formula-board strong,
 .conclusion-board .formula-surface strong {
   color: #14231f;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.7rem, 3.5vw, 3.35rem);
   font-weight: 700;
   line-height: 1.05;
@@ -1531,7 +1531,7 @@ code {
 .template-line strong {
   min-width: 0;
   color: #17212b;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.35rem, 2.6vw, 2.4rem);
   line-height: 1.05;
   white-space: nowrap;
@@ -1648,7 +1648,7 @@ code {
 
 .part-map strong {
   color: #2f7d67;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.25rem, 2.25vw, 2rem);
   line-height: 1.05;
   white-space: nowrap;
@@ -1814,7 +1814,7 @@ code {
 
 .calc-line strong {
   color: #2f7d67;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.25rem, 2.35vw, 2.05rem);
   line-height: 1.05;
   white-space: nowrap;
@@ -1879,7 +1879,7 @@ code {
 .comparison-item strong,
 .ranking-item strong {
   color: #2f7d67;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.35rem, 2.6vw, 2.35rem);
   line-height: 1;
   white-space: nowrap;
@@ -2086,7 +2086,7 @@ code {
 
 .rail-stop strong {
   color: #2f7d67;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.35rem, 2.5vw, 2rem);
 }
 
@@ -2161,7 +2161,7 @@ code {
 
 .decision-trail strong {
   color: #2f7d67;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.25rem, 2.35vw, 2.05rem);
   line-height: 1.05;
   white-space: nowrap;
@@ -3256,7 +3256,7 @@ code {
   min-height: 460px;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   gap: clamp(12px, 1.8vw, 22px);
   border: 1px solid rgba(216, 231, 221, 0.24);
   border-radius: 20px;
@@ -3269,8 +3269,14 @@ code {
 }
 
 .blackboard-top,
-.blackboard-problem {
+.blackboard-problem,
+.blackboard-stage-strip,
+.blackboard-footer {
   min-width: 0;
+}
+
+.blackboard-top,
+.blackboard-problem {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3323,7 +3329,7 @@ code {
   min-width: 0;
   max-width: 100%;
   color: #f8f5e9;
-  font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(1.45rem, 3.2vw, 3rem);
   font-weight: 500;
   line-height: 1.08;
@@ -3354,12 +3360,20 @@ code {
   gap: 8px;
   width: fit-content;
   color: rgba(248, 245, 233, 0.7);
-  font-family: "STIX Two Text", "Cambria Math", Georgia, serif;
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
 }
 
 .board-arrow span:first-child {
   color: rgba(190, 235, 220, 0.82);
+}
+
+.board-arrow strong {
+  color: rgba(248, 245, 233, 0.78);
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 0.98em;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .tutor-caption {
@@ -3551,67 +3565,132 @@ code {
 /* Slice 1.2 visual north-star alignment: styling only, no behavior changes. */
 .workspace-screen.slice-app {
   background:
-    radial-gradient(circle at 10% 0%, rgba(72, 126, 106, 0.18), transparent 28rem),
-    radial-gradient(circle at 86% 10%, rgba(255, 213, 128, 0.08), transparent 24rem),
-    linear-gradient(145deg, #111918 0%, #1b2522 42%, #0b1110 100%);
-  color: #f8f5e9;
+    radial-gradient(circle at 10% 0%, rgba(58, 155, 140, 0.14), transparent 27rem),
+    radial-gradient(circle at 86% 10%, rgba(212, 164, 58, 0.08), transparent 24rem),
+    linear-gradient(145deg, #0c0e14 0%, #111318 48%, #090b10 100%);
+  color: #eee9dc;
+  padding: 8px 10px 10px;
 }
 
 .workspace-screen .slice-header {
   max-width: 1540px;
-  border: 1px solid rgba(224, 231, 221, 0.1);
-  border-radius: 18px;
-  background: rgba(248, 245, 233, 0.055);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
-  padding: 12px 14px;
-  backdrop-filter: blur(16px);
+  margin-bottom: 8px;
+  border: 1px solid rgba(238, 233, 220, 0.055);
+  border-radius: 10px;
+  background: rgba(17, 19, 24, 0.58);
+  box-shadow: none;
+  padding: 7px 9px;
+  backdrop-filter: blur(10px);
 }
 
 .workspace-screen .slice-kicker {
   color: rgba(174, 226, 206, 0.78);
 }
 
+.workspace-screen .session-title-lockup {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workspace-screen .product-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(212, 164, 58, 0.46);
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 38% 34%, rgba(242, 212, 123, 0.95) 0 3px, transparent 4px),
+    linear-gradient(145deg, rgba(28, 43, 28, 0.96), rgba(12, 14, 20, 0.96));
+  box-shadow:
+    inset 0 0 0 1px rgba(238, 233, 220, 0.06),
+    0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.workspace-screen .product-icon::before,
+.workspace-screen .product-icon::after,
+.workspace-screen .product-icon span {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(58, 155, 140, 0.92);
+  transform-origin: left center;
+}
+
+.workspace-screen .product-icon::before {
+  left: 8px;
+  top: 18px;
+  width: 16px;
+  height: 2px;
+  transform: rotate(-28deg);
+}
+
+.workspace-screen .product-icon::after {
+  left: 12px;
+  top: 21px;
+  width: 11px;
+  height: 2px;
+  background: rgba(238, 233, 220, 0.8);
+  transform: rotate(-28deg);
+}
+
+.workspace-screen .product-icon span {
+  left: 10px;
+  top: 8px;
+  width: 13px;
+  height: 2px;
+  background: rgba(242, 212, 123, 0.86);
+  transform: rotate(32deg);
+}
+
 .workspace-screen .slice-header h1 {
-  color: #fffaf0;
-  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  color: #eee9dc;
+  font-size: clamp(1rem, 1.32vw, 1.36rem);
+  font-weight: 700;
 }
 
 .workspace-screen .quiet-button {
   border-color: rgba(248, 245, 233, 0.14);
   background: rgba(248, 245, 233, 0.08);
   color: rgba(248, 245, 233, 0.86);
+  padding: 7px 10px;
+  font-size: 0.82rem;
 }
 
 .workspace-screen .workspace-grid {
   max-width: 1540px;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(216px, 236px);
+  gap: 8px;
+  height: calc(100vh - 70px);
+  min-height: 620px;
 }
 
 .workspace-screen .workspace-main {
-  border: 1px solid rgba(224, 231, 221, 0.09);
-  border-radius: 22px;
-  background: rgba(248, 245, 233, 0.045);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
-  padding: 12px;
+  gap: 6px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+  border: 1px solid rgba(238, 233, 220, 0.045);
+  border-radius: 14px;
+  background: rgba(22, 25, 32, 0.34);
+  box-shadow: none;
+  padding: 6px;
 }
 
 .workspace-screen .slice-blackboard {
   position: relative;
-  min-height: 560px;
-  height: min(72vh, 760px);
-  border: 10px solid #2a2420;
-  border-bottom-width: 18px;
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at 18% 10%, rgba(255, 255, 255, 0.07), transparent 22rem),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 42px),
-    linear-gradient(145deg, #101b18 0%, #15231f 48%, #07100e 100%);
+  min-height: 0;
+  height: auto;
+  border: 10px solid #4a2e12;
+  border-bottom-width: 17px;
+  border-radius: 18px;
+  background: #1c2b1c;
   box-shadow:
     0 32px 80px rgba(0, 0, 0, 0.38),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    inset 0 0 0 1px rgba(238, 233, 220, 0.05),
     inset 0 0 48px rgba(0, 0, 0, 0.24);
-  padding: clamp(16px, 2.2vw, 30px);
+  padding: 7px 18px 6px;
 }
 
 .workspace-screen .slice-blackboard::after {
@@ -3620,40 +3699,93 @@ code {
   left: 12%;
   right: 12%;
   bottom: -15px;
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(248, 245, 233, 0.42), transparent);
-  opacity: 0.75;
+  background: linear-gradient(90deg, transparent, rgba(212, 164, 58, 0.72), rgba(238, 233, 220, 0.42), transparent);
+  opacity: 0.82;
 }
 
 .workspace-screen .blackboard-top,
 .workspace-screen .blackboard-problem {
-  border-bottom-color: rgba(248, 245, 233, 0.13);
-  color: rgba(248, 245, 233, 0.58);
+  border-bottom-color: rgba(238, 233, 220, 0.1);
+  color: rgba(238, 233, 220, 0.54);
+  padding-bottom: 2px;
+  gap: 8px;
 }
 
-.workspace-screen .blackboard-top span:first-child,
-.workspace-screen .blackboard-problem span:first-child {
+.workspace-screen .blackboard-stage-strip {
+  margin-top: -10px;
+  border-bottom: 1px solid rgba(238, 233, 220, 0.08);
+  padding-bottom: 2px;
+}
+
+.workspace-screen .blackboard-top span:first-child {
   color: rgba(174, 226, 206, 0.68);
-  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
-  font-size: 0.95rem;
+  font-family: "Caveat Brush", "Kalam", "Comic Sans MS", cursive;
+  font-size: clamp(1.08rem, 1.42vw, 1.34rem);
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
 }
 
+.workspace-screen .blackboard-top span:last-child {
+  color: rgba(238, 233, 220, 0.46);
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 0.56rem;
+}
+
+.workspace-screen .blackboard-problem span:first-child {
+  color: rgba(174, 226, 206, 0.58);
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .workspace-screen .blackboard-problem .math-expression {
-  color: rgba(248, 245, 233, 0.68);
+  color: rgba(238, 233, 220, 0.66);
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: clamp(0.82rem, 1vw, 1.02rem);
+}
+
+.workspace-screen .slice-blackboard .math-expression {
   font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
 }
 
 .workspace-screen .blackboard-lines {
-  gap: clamp(13px, 1.8vw, 22px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(7px, 0.86vw, 11px);
   padding-top: 2px;
 }
 
 .workspace-screen .board-line {
   transform-origin: left center;
+}
+
+.workspace-screen .blackboard-lines .zone-top,
+.workspace-screen .blackboard-lines .zone-lower {
+  grid-column: 1 / -1;
+}
+
+.workspace-screen .blackboard-lines .zone-left {
+  grid-column: 1;
+}
+
+.workspace-screen .blackboard-lines .zone-right {
+  grid-column: 2;
+}
+
+.workspace-screen .board-arrow.zone-left {
+  grid-column: 1;
+}
+
+.workspace-screen .board-arrow.zone-right {
+  grid-column: 2;
+}
+
+.workspace-screen .board-arrow.zone-top,
+.workspace-screen .board-arrow.zone-lower {
+  grid-column: 1 / -1;
 }
 
 .workspace-screen .board-line.quiet {
@@ -3662,15 +3794,16 @@ code {
 }
 
 .workspace-screen .board-line.highlight {
-  transform: translateX(8px);
+  transform: translateX(5px);
 }
 
 .workspace-screen .board-line strong {
-  color: rgba(255, 250, 240, 0.94);
+  color: rgba(238, 233, 220, 0.92);
   font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
-  font-size: clamp(1.6rem, 3.45vw, 3.35rem);
+  font-size: clamp(1rem, 1.42vw, 1.28rem);
   font-weight: 700;
-  text-shadow: 0 0 9px rgba(248, 245, 233, 0.08);
+  line-height: 1.16;
+  text-shadow: 0 0 8px rgba(238, 233, 220, 0.07);
 }
 
 .workspace-screen .board-line.result strong {
@@ -3678,38 +3811,64 @@ code {
 }
 
 .workspace-screen .board-line.highlight strong {
-  color: #ffe6a7;
+  color: #f2d47b;
   text-shadow:
-    0 0 16px rgba(255, 213, 128, 0.2),
-    0 0 2px rgba(255, 250, 240, 0.18);
-  box-shadow: inset 0 -0.11em 0 rgba(255, 213, 128, 0.28);
+    0 0 13px rgba(212, 164, 58, 0.22),
+    0 0 2px rgba(238, 233, 220, 0.14);
+  box-shadow: inset 0 -0.1em 0 rgba(212, 164, 58, 0.25);
 }
 
 .workspace-screen .board-label {
   color: rgba(174, 226, 206, 0.7);
   font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
-  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: clamp(0.68rem, 0.82vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .workspace-screen .board-arrow {
-  color: rgba(248, 245, 233, 0.58);
-  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
-  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  color: rgba(238, 233, 220, 0.52);
+  font-family: "Reenie Beanie", "Kalam", "Comic Sans MS", cursive;
+  font-size: clamp(1rem, 1.22vw, 1.22rem);
+  gap: 4px;
 }
 
 .workspace-screen .board-arrow span:first-child {
-  color: rgba(255, 213, 128, 0.86);
+  color: rgba(212, 164, 58, 0.86);
+}
+
+.workspace-screen .board-arrow strong {
+  color: rgba(238, 233, 220, 0.66);
+  font-family: "Kalam", "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 0.92em;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(238, 233, 220, 0.05);
+}
+
+.workspace-screen .slice-header,
+.workspace-screen .quiet-button,
+.workspace-screen .tutor-caption,
+.workspace-screen .slice-controls,
+.workspace-screen .stage-controls,
+.workspace-screen .workspace-side,
+.workspace-screen .side-section,
+.workspace-screen .slice-choice,
+.workspace-screen .passive-follow-up input {
+  font-family: Outfit, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .workspace-screen .tutor-caption {
-  border-color: rgba(129, 183, 162, 0.24);
-  border-left: 5px solid rgba(129, 183, 162, 0.7);
-  background: rgba(231, 244, 237, 0.1);
-  color: rgba(248, 245, 233, 0.9);
+  border-color: rgba(58, 155, 140, 0.22);
+  border-left: 3px solid rgba(58, 155, 140, 0.72);
+  border-radius: 8px;
+  background: rgba(17, 19, 24, 0.62);
+  color: rgba(238, 233, 220, 0.88);
   box-shadow: none;
+  padding: 5px 8px;
+  font-family: Outfit, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.76rem, 0.84vw, 0.86rem);
+  line-height: 1.25;
 }
 
 .workspace-screen .tutor-caption > span {
@@ -3719,39 +3878,104 @@ code {
 .workspace-screen .slice-controls,
 .workspace-screen .stage-controls {
   justify-content: center;
+  gap: 4px;
+}
+
+.workspace-screen .blackboard-stage-strip .stage-controls {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  gap: 7px;
+}
+
+.workspace-screen .blackboard-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.workspace-screen .blackboard-footer .slice-controls {
+  justify-content: flex-end;
+  gap: 7px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
 }
 
 .workspace-screen .slice-controls span {
-  color: rgba(248, 245, 233, 0.64);
+  color: rgba(238, 233, 220, 0.42);
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.56rem;
 }
 
 .workspace-screen .slice-controls button,
 .workspace-screen .stage-controls button {
-  border-color: rgba(248, 245, 233, 0.12);
-  background: rgba(248, 245, 233, 0.08);
-  color: rgba(248, 245, 233, 0.84);
+  border-color: rgba(238, 233, 220, 0.1);
+  background: rgba(22, 25, 32, 0.5);
+  color: rgba(238, 233, 220, 0.78);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+  padding: 2px 6px;
+  font-size: 0.56rem;
 }
 
 .workspace-screen .stage-controls button {
-  min-width: 38px;
-  border-radius: 999px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(238, 233, 220, 0.42);
+  padding: 1px 4px 4px;
+  white-space: nowrap;
+  font-size: 0.64rem;
+}
+
+.workspace-screen .stage-controls button span {
+  color: rgba(238, 233, 220, 0.28);
+  font-size: 0.58rem;
 }
 
 .workspace-screen .stage-controls .active-stage {
-  border-color: rgba(174, 226, 206, 0.54);
-  background: #2f7d67;
-  color: #fffaf0;
+  border-bottom: 1px solid rgba(58, 155, 140, 0.86);
+  background: transparent;
+  color: rgba(238, 233, 220, 0.9);
+}
+
+.workspace-screen .stage-controls .active-stage span {
+  color: rgba(58, 155, 140, 0.92);
+}
+
+.workspace-screen .blackboard-footer .slice-controls button {
+  border-color: rgba(238, 233, 220, 0.09);
+  border-radius: 6px;
+  background: rgba(12, 14, 20, 0.58);
+  padding: 3px 7px;
+  font-size: 0.58rem;
+}
+
+.workspace-screen .blackboard-footer .slice-controls button:last-child:not(:disabled) {
+  border-color: rgba(58, 155, 140, 0.35);
+  background: rgba(58, 155, 140, 0.2);
+  color: rgba(174, 226, 206, 0.96);
 }
 
 .workspace-screen .workspace-side {
-  opacity: 0.94;
+  opacity: 0.84;
+  gap: 6px;
 }
 
 .workspace-screen .side-section {
-  border-color: rgba(224, 231, 221, 0.12);
-  background: rgba(248, 245, 233, 0.075);
+  border-color: rgba(238, 233, 220, 0.055);
+  border-radius: 8px;
+  background: rgba(17, 19, 24, 0.62);
   box-shadow: none;
+  gap: 5px;
+  padding: 7px;
 }
 
 .workspace-screen .side-section > span {
@@ -3760,30 +3984,41 @@ code {
 
 .workspace-screen .side-section strong,
 .workspace-screen .understanding-check h2 {
-  color: rgba(255, 250, 240, 0.92);
+  color: rgba(238, 233, 220, 0.82);
+  font-size: 0.82rem;
+  line-height: 1.25;
 }
 
 .workspace-screen .side-section p,
 .workspace-screen .transcript-panel ol {
-  color: rgba(248, 245, 233, 0.68);
+  color: rgba(238, 233, 220, 0.58);
+  font-size: 0.72rem;
 }
 
 .workspace-screen .transcript-panel {
-  background: rgba(248, 245, 233, 0.05);
+  background: rgba(17, 19, 24, 0.66);
 }
 
 .workspace-screen .transcript-panel li {
-  color: rgba(248, 245, 233, 0.62);
+  color: rgba(238, 233, 220, 0.53);
+  font-size: 0.71rem;
+  line-height: 1.3;
+}
+
+.workspace-screen .transcript-panel ol {
+  max-height: 220px;
 }
 
 .workspace-screen .passive-follow-up input {
-  border-color: rgba(248, 245, 233, 0.12);
-  background: rgba(248, 245, 233, 0.065);
-  color: rgba(248, 245, 233, 0.48);
+  border-color: rgba(238, 233, 220, 0.09);
+  background: rgba(22, 25, 32, 0.8);
+  color: rgba(238, 233, 220, 0.42);
+  padding: 8px 9px;
+  font-size: 0.7rem;
 }
 
 .workspace-screen .locked-check {
-  background: rgba(248, 245, 233, 0.05);
+  background: rgba(17, 19, 24, 0.62);
 }
 
 .workspace-screen .slice-choice {

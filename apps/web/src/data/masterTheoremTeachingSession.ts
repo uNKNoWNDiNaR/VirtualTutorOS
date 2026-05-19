@@ -11,9 +11,9 @@ export const masterTheoremTeachingSession: TeachingSession = {
   problem: SAMPLE_PROBLEM,
   stages: [
     {
-      id: "understand-recurrence",
-      title: "Understand The Recurrence",
-      keyIdea: "A recurrence has recursive work and outside work.",
+      id: "parse-recurrence",
+      title: "Parse the recurrence",
+      keyIdea: "Read the recurrence, then map a, b, and f(n).",
       beats: [
         {
           id: "read-recurrence",
@@ -45,14 +45,7 @@ export const masterTheoremTeachingSession: TeachingSession = {
             text: "The recursive work is 2T(n/2). The outside work is n log n."
           },
           sidebarKeyIdea: "Separate recursive work from outside work."
-        }
-      ]
-    },
-    {
-      id: "identify-parts",
-      title: "Identify a, b, and f(n)",
-      keyIdea: "Match the recurrence to the template before choosing a case.",
-      beats: [
+        },
         {
           id: "introduce-template",
           boardActions: [
@@ -143,9 +136,9 @@ export const masterTheoremTeachingSession: TeachingSession = {
       ]
     },
     {
-      id: "compute-critical-term",
-      title: "Compute The Critical Term",
-      keyIdea: "Compute the term f(n) must be compared against.",
+      id: "find-critical-term",
+      title: "Find the critical term",
+      keyIdea: "The critical term is the baseline growth from the recursive splitting.",
       beats: [
         {
           id: "critical-formula",
@@ -161,18 +154,21 @@ export const masterTheoremTeachingSession: TeachingSession = {
             { type: "write", id: "critical-formula", content: "n^log_b(a)", role: "equation" },
             { type: "highlight", targetId: "critical-formula" }
           ],
-          tutorCaption: "The Master Theorem comparison term is n^log_b(a).",
+          tutorCaption: "The critical term is the baseline we compare f(n) against: n^log_b(a).",
           transcriptLine: {
             id: "transcript-critical-formula",
-            text: "To choose a case, we compare f(n) against n^log_b(a)."
+            text: "The comparison baseline is n^log_b(a)."
           },
-          sidebarKeyIdea: "This is the comparison term."
+          sidebarKeyIdea: "Find the baseline first."
         },
         {
           id: "critical-substitution",
           boardActions: [
             { type: "quiet", targetId: "critical-formula" },
+            { type: "write", id: "matched-values", content: "a = 2, b = 2", role: "result" },
+            { type: "quiet", targetId: "matched-values" },
             { type: "write", id: "critical-substitution", content: "n^log_2(2)", role: "equation" },
+            { type: "arrow", from: "matched-values", to: "critical-substitution", label: "substitute the matched values" },
             { type: "highlight", targetId: "critical-substitution" }
           ],
           tutorCaption: "Substitute a = 2 and b = 2.",
@@ -186,22 +182,27 @@ export const masterTheoremTeachingSession: TeachingSession = {
           id: "critical-result",
           boardActions: [
             { type: "quiet", targetId: "critical-substitution" },
+            { type: "write", id: "log-exponent", content: "log_2(2) = 1", role: "equation" },
+            { type: "highlight", targetId: "log-exponent" },
+            { type: "write", id: "n-power-one", content: "n^1 = n", role: "equation" },
+            { type: "highlight", targetId: "n-power-one" },
             { type: "write", id: "critical-result", content: "n^log_2(2) = n", role: "result" },
+            { type: "arrow", from: "n-power-one", to: "critical-result", label: "so the baseline is" },
             { type: "highlight", targetId: "critical-result" }
           ],
-          tutorCaption: "log base 2 of 2 is 1, so the critical term is n.",
+          tutorCaption: "log base 2 of 2 is 1. That turns the critical term into n.",
           transcriptLine: {
             id: "transcript-critical-result",
-            text: "Since log_2(2) = 1, the critical term simplifies to n."
+            text: "log_2(2) = 1, so the critical term is n."
           },
           sidebarKeyIdea: "The critical term is n."
         }
       ]
     },
     {
-      id: "compare-f",
-      title: "Compare f(n) With The Critical Term",
-      keyIdea: "The outside work is n with one extra log factor.",
+      id: "compare-and-conclude",
+      title: "Compare and conclude",
+      keyIdea: "The outside work is n with one extra log factor, so Case 2 applies.",
       beats: [
         {
           id: "place-critical",
@@ -210,13 +211,16 @@ export const masterTheoremTeachingSession: TeachingSession = {
             { type: "hide", targetId: "critical-formula" },
             { type: "hide", targetId: "critical-substitution" },
             { type: "hide", targetId: "critical-result" },
+            { type: "hide", targetId: "matched-values" },
+            { type: "hide", targetId: "log-exponent" },
+            { type: "hide", targetId: "n-power-one" },
             { type: "write", id: "compare-critical", content: "critical term: n", role: "result" },
             { type: "highlight", targetId: "compare-critical" }
           ],
-          tutorCaption: "Keep the critical term n on the board.",
+          tutorCaption: "Keep the critical term n as the baseline.",
           transcriptLine: {
             id: "transcript-place-critical",
-            text: "The comparison baseline is n."
+            text: "Baseline: n."
           },
           sidebarKeyIdea: "Baseline: n."
         },
@@ -225,12 +229,13 @@ export const masterTheoremTeachingSession: TeachingSession = {
           boardActions: [
             { type: "quiet", targetId: "compare-critical" },
             { type: "write", id: "compare-f", content: "f(n) = n log n", role: "equation" },
+            { type: "arrow", from: "compare-critical", to: "compare-f", label: "compare against outside work" },
             { type: "highlight", targetId: "compare-f" }
           ],
           tutorCaption: "Now place f(n) = n log n next to it.",
           transcriptLine: {
             id: "transcript-place-f",
-            text: "The outside work is n log n."
+            text: "Outside work: n log n."
           },
           sidebarKeyIdea: "Outside work: n log n."
         },
@@ -239,35 +244,32 @@ export const masterTheoremTeachingSession: TeachingSession = {
           boardActions: [
             { type: "quiet", targetId: "compare-f" },
             { type: "write", id: "extra-log", content: "n log n = n * log n", role: "equation" },
+            { type: "arrow", from: "compare-f", to: "extra-log", label: "same n, plus one log" },
             { type: "highlight", targetId: "extra-log" }
           ],
-          tutorCaption: "The n matches. The extra factor is log n.",
+          tutorCaption: "The n matches the baseline. The extra factor is log n.",
           transcriptLine: {
             id: "transcript-extra-log",
-            text: "f(n) is the critical term n multiplied by one extra log factor."
+            text: "Same n, plus one extra log."
           },
           sidebarKeyIdea: "Do not ignore the log."
-        }
-      ]
-    },
-    {
-      id: "conclude",
-      title: "Choose The Case And Conclude",
-      keyIdea: "Case 2 adds one more log factor.",
-      beats: [
+        },
         {
           id: "choose-case",
           boardActions: [
             { type: "hide", targetId: "compare-critical" },
             { type: "hide", targetId: "compare-f" },
             { type: "hide", targetId: "extra-log" },
+            { type: "hide", targetId: "log-exponent" },
+            { type: "hide", targetId: "n-power-one" },
+            { type: "hide", targetId: "matched-values" },
             { type: "write", id: "case-choice", content: "Case 2: f(n) = n log^1 n", role: "result" },
             { type: "highlight", targetId: "case-choice" }
           ],
-          tutorCaption: "This is Case 2 with one log factor already present.",
+          tutorCaption: "This is Case 2 because f(n) is the baseline n times one log.",
           transcriptLine: {
             id: "transcript-choose-case",
-            text: "Because f(n) = n log^1 n, this is the log-factor version of Case 2."
+            text: "Case 2: n times one log."
           },
           sidebarKeyIdea: "This is Case 2 with k = 1."
         },
@@ -276,12 +278,13 @@ export const masterTheoremTeachingSession: TeachingSession = {
           boardActions: [
             { type: "quiet", targetId: "case-choice" },
             { type: "write", id: "log-rule", content: "log^1 n -> log^2 n", role: "equation" },
+            { type: "arrow", from: "case-choice", to: "log-rule", label: "Case 2 adds one log" },
             { type: "highlight", targetId: "log-rule" }
           ],
           tutorCaption: "Case 2 adds one more log factor.",
           transcriptLine: {
             id: "transcript-log-rule",
-            text: "Case 2 turns log^1 n into log^2 n in the final answer."
+            text: "Case 2 adds one more log."
           },
           sidebarKeyIdea: "One log becomes two logs."
         },
@@ -289,13 +292,16 @@ export const masterTheoremTeachingSession: TeachingSession = {
           id: "final-answer",
           boardActions: [
             { type: "quiet", targetId: "log-rule" },
+            { type: "write", id: "final-reason", content: "n log^1 n -> n log^2 n", role: "equation" },
+            { type: "highlight", targetId: "final-reason" },
             { type: "write", id: "final-answer", content: "T(n) = Θ(n log² n)", role: "result" },
+            { type: "arrow", from: "final-reason", to: "final-answer", label: "final bound" },
             { type: "highlight", targetId: "final-answer" }
           ],
-          tutorCaption: "The final bound is Θ(n log² n).",
+          tutorCaption: "The final bound is Θ(n log² n). The extra log is the whole point of this case.",
           transcriptLine: {
             id: "transcript-final-answer",
-            text: "The solution is T(n) = Θ(n log² n)."
+            text: "Final: Θ(n log² n)."
           },
           sidebarKeyIdea: "Final answer: Θ(n log² n)."
         }

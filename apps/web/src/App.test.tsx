@@ -9,9 +9,10 @@ async function startSampleLesson(user: ReturnType<typeof userEvent.setup>) {
 }
 
 async function goToFinalBeat(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole("button", { name: "5" }));
-  await user.click(screen.getByRole("button", { name: /next beat/i }));
-  await user.click(screen.getByRole("button", { name: /next beat/i }));
+  await user.click(screen.getByRole("button", { name: /Stage 3:/i }));
+  for (let index = 0; index < 5; index += 1) {
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+  }
 }
 
 describe("VisualTutorOS first vertical slice", () => {
@@ -29,7 +30,7 @@ describe("VisualTutorOS first vertical slice", () => {
 
     expect(screen.getByRole("heading", { name: /master theorem log-factor case/i })).toBeInTheDocument();
     expect(screen.getByLabelText("Blackboard")).toBeInTheDocument();
-    expect(screen.getByText("Stage 1 of 5 - Beat 1 of 2")).toBeInTheDocument();
+    expect(screen.getByText("1 / 7")).toBeInTheDocument();
     expect(screen.getByText("First, read the recurrence. Do not choose a case yet.")).toBeInTheDocument();
   });
 
@@ -100,16 +101,16 @@ describe("VisualTutorOS first vertical slice", () => {
     await startSampleLesson(user);
 
     const transcript = screen.getByLabelText("Transcript");
-    await user.click(screen.getByRole("button", { name: "3" }));
+    await user.click(screen.getByRole("button", { name: /Stage 2:/i }));
 
     expect(within(transcript).getByText(/The recurrence maps to a = 2, b = 2/i)).toBeInTheDocument();
-    expect(within(transcript).getByText(/To choose a case, we compare f\(n\) against/i)).toBeInTheDocument();
+    expect(within(transcript).getByText(/The comparison baseline is n\^log_b\(a\)/i)).toBeInTheDocument();
     expect(within(transcript).queryByText(/Using a = 2 and b = 2 gives/i)).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "2" }));
+    await user.click(screen.getByRole("button", { name: /Stage 1:/i }));
 
-    expect(within(transcript).getByText(/The template is T\(n\) = aT\(n\/b\) \+ f\(n\)/i)).toBeInTheDocument();
-    expect(within(transcript).queryByText(/The coefficient before T is 2/i)).not.toBeInTheDocument();
+    expect(within(transcript).getByText(/We start by reading the recurrence as written/i)).toBeInTheDocument();
+    expect(within(transcript).queryByText(/The template is T\(n\) = aT\(n\/b\) \+ f\(n\)/i)).not.toBeInTheDocument();
   });
 
   it("keeps the final answer and final check hidden before the final explanatory beat", async () => {
@@ -125,9 +126,9 @@ describe("VisualTutorOS first vertical slice", () => {
     const user = userEvent.setup();
     await startSampleLesson(user);
 
-    await user.click(screen.getByRole("button", { name: "3" }));
+    await user.click(screen.getByRole("button", { name: /Stage 2:/i }));
 
-    expect(screen.getByText("Stage 3 of 5 - Beat 1 of 3")).toBeInTheDocument();
+    expect(screen.getByText("1 / 3")).toBeInTheDocument();
     expect(screen.getByLabelText("n^log_b(a)")).toBeInTheDocument();
     expect(screen.queryByLabelText("n^log_2(2)")).not.toBeInTheDocument();
   });
@@ -140,48 +141,86 @@ describe("VisualTutorOS first vertical slice", () => {
     expect(screen.getByText("recursive work")).toBeInTheDocument();
     expect(screen.getByText("outside work")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "2" }));
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
     expect(screen.getByText("T(n) = aT(n/b) + f(n)")).toBeInTheDocument();
     expect(screen.queryByText("a = 2")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /next beat/i }));
-    expect(screen.getByText("a = 2")).toBeInTheDocument();
+    expect(screen.getAllByText("a = 2").length).toBeGreaterThan(0);
     expect(screen.getByText("two recursive calls")).toBeInTheDocument();
     expect(screen.queryByText("b = 2")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /next beat/i }));
-    expect(screen.getByText("b = 2")).toBeInTheDocument();
+    expect(screen.getAllByText("b = 2").length).toBeGreaterThan(0);
     expect(screen.getByText("divide input by 2")).toBeInTheDocument();
     expect(screen.queryByText("f(n) = n log n")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /next beat/i }));
-    expect(screen.getByText("f(n) = n log n")).toBeInTheDocument();
+    expect(screen.getAllByText("f(n) = n log n").length).toBeGreaterThan(0);
     expect(screen.getByText("outside work becomes f(n)")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "3" }));
+    await user.click(screen.getByRole("button", { name: /Stage 2:/i }));
     await user.click(screen.getByRole("button", { name: /next beat/i }));
+    expect(screen.getByText("substitute the matched values")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /next beat/i }));
-    expect(screen.getByLabelText("n^log_2(2) = n")).toBeInTheDocument();
+    expect(screen.getByText("log_2(2) = 1")).toBeInTheDocument();
+    expect(screen.getAllByLabelText("n^1 = n").length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText("n^log_2(2) = n").length).toBeGreaterThan(0);
 
-    await user.click(screen.getByRole("button", { name: "4" }));
+    await user.click(screen.getByRole("button", { name: /Stage 3:/i }));
     await user.click(screen.getByRole("button", { name: /next beat/i }));
     await user.click(screen.getByRole("button", { name: /next beat/i }));
-    expect(screen.getByText("n log n = n * log n")).toBeInTheDocument();
+    expect(screen.getByText("same n, plus one log")).toBeInTheDocument();
+    expect(screen.getAllByText("n log n = n * log n").length).toBeGreaterThan(0);
 
     await goToFinalBeat(user);
-    expect(screen.getByText("T(n) = Θ(n log² n)")).toBeInTheDocument();
+    expect(screen.getAllByLabelText("n log^1 n -> n log^2 n").length).toBeGreaterThan(0);
+    expect(screen.getByText("final bound")).toBeInTheDocument();
+    expect(screen.getAllByText("T(n) = Θ(n log² n)").length).toBeGreaterThan(0);
   });
 
-  it("unlocks the final understanding check only after Stage 5 Beat 5.3", async () => {
+  it("keeps parse-stage board focus synchronized with the active beat", async () => {
     const user = userEvent.setup();
     await startSampleLesson(user);
 
-    await user.click(screen.getByRole("button", { name: "5" }));
+    await user.click(screen.getByRole("button", { name: /Stage 1:/i }));
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+
+    expect(screen.getByText("b tells us how much the input size shrinks, so b = 2.")).toBeInTheDocument();
+    expect(document.querySelector('[data-board-id="b-value"]')).toHaveClass("highlight");
+    expect(document.querySelector('[data-board-id="shrink-piece"]')).toHaveClass("highlight");
+    expect(screen.queryByText("f(n) = n log n")).not.toBeInTheDocument();
+    expect(screen.queryByText("a = 2, b = 2, f(n) = n log n")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+
+    expect(screen.getByText("f(n) is the work outside the recursive call, so f(n) = n log n.")).toBeInTheDocument();
+    expect(document.querySelector('[data-board-id="f-value"]')).toHaveClass("highlight");
+    expect(document.querySelector('[data-board-id="outside-work"]')).toHaveClass("highlight");
+    expect(document.querySelector('[data-board-id="b-value"]')).not.toHaveClass("highlight");
+    expect(screen.queryByText("a = 2, b = 2, f(n) = n log n")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /next beat/i }));
+
+    expect(screen.getByText("Now we have the pieces. Only now should we choose a case.")).toBeInTheDocument();
+    expect(document.querySelector('[data-board-id="parts-summary"]')).toHaveClass("highlight");
+  });
+
+  it("unlocks the final understanding check only after the final compare-and-conclude beat", async () => {
+    const user = userEvent.setup();
+    await startSampleLesson(user);
+
+    await user.click(screen.getByRole("button", { name: /Stage 3:/i }));
     expect(screen.getByLabelText("Understanding check locked")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Θ\(n log² n\)/i })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /next beat/i }));
-    expect(screen.getByLabelText("Understanding check locked")).toBeInTheDocument();
+    for (let index = 0; index < 4; index += 1) {
+      await user.click(screen.getByRole("button", { name: /next beat/i }));
+      expect(screen.getByLabelText("Understanding check locked")).toBeInTheDocument();
+    }
 
     await user.click(screen.getByRole("button", { name: /next beat/i }));
     expect(screen.getByLabelText("Understanding check")).toBeInTheDocument();
@@ -216,7 +255,7 @@ describe("VisualTutorOS first vertical slice", () => {
     await user.click(followUpInput);
 
     expect(screen.getByRole("heading", { name: /master theorem log-factor case/i })).toBeInTheDocument();
-    expect(screen.getByText("Stage 1 of 5 - Beat 1 of 2")).toBeInTheDocument();
+    expect(screen.getByText("1 / 7")).toBeInTheDocument();
     expect(within(transcript).getAllByRole("listitem")).toHaveLength(1);
     expect(screen.queryByRole("status", { name: /follow-up/i })).not.toBeInTheDocument();
   });

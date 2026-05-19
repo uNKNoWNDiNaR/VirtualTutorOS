@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import type { Beat, BoardAction, TeachingSession, UnderstandingCheck } from "../types/teachingSession";
 import { MathExpression } from "./MathExpression";
 
@@ -13,18 +13,44 @@ interface BoardItem {
   role: "equation" | "label" | "result";
   state: "normal" | "highlight" | "quiet";
   groupLabel?: string;
+  zone: BoardZone;
 }
 
 interface BoardArrow {
   from: string;
   to: string;
+  fromContent?: string;
+  toContent?: string;
   label?: string;
+  zone: BoardZone;
+}
+
+type BoardZone = "top" | "left" | "right" | "lower";
+
+function getBoardZone(id: string): BoardZone {
+  if (["recurrence", "template"].includes(id)) {
+    return "top";
+  }
+
+  if (["recursive-work", "a-value", "shrink-piece", "b-value"].includes(id)) {
+    return "left";
+  }
+
+  if (["outside-work", "f-value"].includes(id)) {
+    return "right";
+  }
+
+  return "lower";
 }
 
 function buildBoardState(session: TeachingSession, stageIndex: number, beatIndex: number) {
   const items = new Map<string, BoardItem>();
   const order: string[] = [];
   const arrows: BoardArrow[] = [];
+  const currentBeat = session.stages[stageIndex].beats[beatIndex];
+  const currentHighlightIds = new Set(
+    currentBeat.boardActions.flatMap((action) => (action.type === "highlight" ? [action.targetId] : []))
+  );
   const visibleBeats = session.stages.flatMap((stage, currentStageIndex) => {
     if (currentStageIndex > stageIndex) {
       return [];
@@ -47,7 +73,8 @@ function buildBoardState(session: TeachingSession, stageIndex: number, beatIndex
             content: action.content,
             role: action.role ?? "equation",
             state: "normal",
-            groupLabel: items.get(action.id)?.groupLabel
+            groupLabel: items.get(action.id)?.groupLabel,
+            zone: getBoardZone(action.id)
           });
           break;
         }
@@ -78,12 +105,30 @@ function buildBoardState(session: TeachingSession, stageIndex: number, beatIndex
           }
           break;
         }
-        case "arrow":
-          arrows.push({ from: action.from, to: action.to, label: action.label });
+        case "arrow": {
+          const fromItem = items.get(action.from);
+          const toItem = items.get(action.to);
+          arrows.push({
+            from: action.from,
+            to: action.to,
+            fromContent: fromItem?.content,
+            toContent: toItem?.content,
+            label: action.label,
+            zone: fromItem?.zone ?? toItem?.zone ?? "lower"
+          });
           break;
+        }
         default:
           assertNever(action);
       }
+    }
+  }
+
+  for (const [id, item] of items) {
+    if (currentHighlightIds.has(id)) {
+      items.set(id, { ...item, state: "highlight" });
+    } else if (item.state === "highlight") {
+      items.set(id, { ...item, state: "quiet" });
     }
   }
 
@@ -134,19 +179,53 @@ export function TeachingWorkspace({ session, onBackToAsk }: TeachingWorkspacePro
     setSelectedChoiceId(null);
   }
 
-  function goToPreviousStage() {
-    goToStage(Math.max(0, stageIndex - 1));
-  }
+  const beatNavigation = (
+    <nav className="slice-controls" aria-label="Beat navigation">
+      <button
+        type="button"
+        onClick={() => setBeatIndex((index) => Math.max(0, index - 1))}
+        disabled={isFirstBeat}
+        aria-label="Previous beat"
+      >
+        ← Prev
+      </button>
+      <span>{`${beatIndex + 1} / ${currentStage.beats.length}`}</span>
+      <button
+        type="button"
+        onClick={() => setBeatIndex((index) => Math.min(currentStage.beats.length - 1, index + 1))}
+        disabled={isLastBeat}
+        aria-label="Next beat"
+      >
+        Next →
+      </button>
+    </nav>
+  );
 
-  function goToNextStage() {
-    goToStage(Math.min(session.stages.length - 1, stageIndex + 1));
-  }
+  const stageNavigation = (
+    <nav className="stage-controls" aria-label="Stage navigation">
+      {session.stages.map((stage, index) => (
+        <button
+          className={index === stageIndex ? "active-stage" : undefined}
+          type="button"
+          key={stage.id}
+          onClick={() => goToStage(index)}
+          aria-pressed={index === stageIndex}
+          aria-label={`Stage ${index + 1}: ${stage.title}`}
+        >
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          {stage.title}
+        </button>
+      ))}
+    </nav>
+  );
 
   return (
     <main className="slice-app workspace-screen">
       <header className="slice-header">
-        <div>
-          <p className="slice-kicker">VisualTutorOS</p>
+        <div className="session-title-lockup">
+          <span className="product-icon" aria-label="VisualTutorOS" role="img">
+            <span aria-hidden="true" />
+          </span>
           <h1>{session.title}</h1>
         </div>
         <button className="quiet-button" type="button" onClick={onBackToAsk}>
@@ -159,53 +238,16 @@ export function TeachingWorkspace({ session, onBackToAsk }: TeachingWorkspacePro
           <Blackboard
             session={session}
             stageTitle={currentStage.title}
-            beatLabel={`Beat ${beatIndex + 1} of ${currentStage.beats.length}`}
+            stageLabel={`Stage ${stageIndex + 1}`}
             boardItems={boardState.items}
             arrows={boardState.arrows}
+            stageNavigation={stageNavigation}
+            beatNavigation={beatNavigation}
           />
 
-          <p className="tutor-caption">
-            <span>Tutor caption</span>
+          <p className="tutor-caption" aria-label="Tutor caption">
             {currentBeat.tutorCaption}
           </p>
-
-          <nav className="slice-controls" aria-label="Beat navigation">
-            <button
-              type="button"
-              onClick={() => setBeatIndex((index) => Math.max(0, index - 1))}
-              disabled={isFirstBeat}
-            >
-              Previous beat
-            </button>
-            <span>{`Stage ${stageIndex + 1} of ${session.stages.length} - Beat ${beatIndex + 1} of ${currentStage.beats.length}`}</span>
-            <button
-              type="button"
-              onClick={() => setBeatIndex((index) => Math.min(currentStage.beats.length - 1, index + 1))}
-              disabled={isLastBeat}
-            >
-              Next beat
-            </button>
-          </nav>
-
-          <nav className="stage-controls" aria-label="Stage navigation">
-            <button type="button" onClick={goToPreviousStage} disabled={isFirstStage}>
-              Previous stage
-            </button>
-            {session.stages.map((stage, index) => (
-              <button
-                className={index === stageIndex ? "active-stage" : undefined}
-                type="button"
-                key={stage.id}
-                onClick={() => goToStage(index)}
-                aria-pressed={index === stageIndex}
-              >
-                {index + 1}
-              </button>
-            ))}
-            <button type="button" onClick={goToNextStage} disabled={isLastStage}>
-              Next stage
-            </button>
-          </nav>
         </div>
 
         <aside className="workspace-side" aria-label="Session support">
@@ -237,25 +279,32 @@ export function TeachingWorkspace({ session, onBackToAsk }: TeachingWorkspacePro
 interface BlackboardProps {
   session: TeachingSession;
   stageTitle: string;
-  beatLabel: string;
+  stageLabel: string;
   boardItems: BoardItem[];
   arrows: BoardArrow[];
+  stageNavigation: ReactNode;
+  beatNavigation: ReactNode;
 }
 
-function Blackboard({ session, stageTitle, beatLabel, boardItems, arrows }: BlackboardProps) {
+function Blackboard({ session, stageTitle, stageLabel, boardItems, arrows, stageNavigation, beatNavigation }: BlackboardProps) {
   return (
     <section className="slice-blackboard" aria-label="Blackboard">
       <div className="blackboard-top">
         <span>{stageTitle}</span>
-        <span>{beatLabel}</span>
+        <span>{stageLabel}</span>
       </div>
+      <div className="blackboard-stage-strip">{stageNavigation}</div>
       <div className="blackboard-problem">
         <span>Problem</span>
         <MathExpression value={session.problem} />
       </div>
       <div className="blackboard-lines">
         {boardItems.map((item) => (
-          <div className={`board-line ${item.state} ${item.role}`} key={item.id} data-board-id={item.id}>
+          <div
+            className={`board-line ${item.state} ${item.role} zone-${item.zone}`}
+            key={item.id}
+            data-board-id={item.id}
+          >
             {item.groupLabel ? <span className="board-label">{item.groupLabel}</span> : null}
             <strong>
               <MathExpression value={item.content} />
@@ -263,12 +312,24 @@ function Blackboard({ session, stageTitle, beatLabel, boardItems, arrows }: Blac
           </div>
         ))}
         {arrows.map((arrow) => (
-          <div className="board-arrow" key={`${arrow.from}-${arrow.to}-${arrow.label ?? "arrow"}`}>
+          <div
+            className={`board-arrow zone-${arrow.zone}`}
+            key={`${arrow.from}-${arrow.to}-${arrow.label ?? "arrow"}`}
+            data-arrow-from={arrow.from}
+            data-arrow-to={arrow.to}
+          >
             {arrow.label ? <span>{arrow.label}</span> : null}
-            <span aria-hidden="true">{"->"}</span>
+            {arrow.fromContent && arrow.toContent ? (
+              <strong>
+                <MathExpression value={arrow.fromContent} /> {"->"} <MathExpression value={arrow.toContent} />
+              </strong>
+            ) : (
+              <span aria-hidden="true">{"->"}</span>
+            )}
           </div>
         ))}
       </div>
+      <div className="blackboard-footer">{beatNavigation}</div>
     </section>
   );
 }
